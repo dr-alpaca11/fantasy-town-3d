@@ -1,0 +1,42 @@
+{
+  "name": "fantasy-town-3d",
+  "productName": "奇幻小镇",
+  "version": "1.0.0",
+  "description": "奇幻小镇 3D WebGL2 开放世界与海空战术体验桌面版",
+  "author": "Kevin",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac --arm64",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.kevin.fantasytown",
+    "productName": "奇幻小镇",
+    "asar": false,
+    "files": [
+      "main.js",
+      "index.html",
+      "assets_part*.js"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "identity": null
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "${productName}.${ext}"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
